@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	:
+
+override_dh_auto_install:
+	:
+
+override_dh_install:
+	install -D -m 0644 app.py debian/macnestly/usr/share/macnestly/app.py
+	install -D -m 0644 native_app.py debian/macnestly/usr/share/macnestly/native_app.py
+	install -D -m 0644 web/index.html debian/macnestly/usr/share/macnestly/web/index.html
+	install -D -m 0644 'MacNestly.desktop' debian/macnestly/usr/share/applications/macnestly.desktop
+	install -D -m 0755 debian/macnestly-launcher debian/macnestly/usr/bin/macnestly
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 debian/macnestly/usr/bin/macnestly
+

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MacNestly
+Comment=Create and manage macOS virtual machines
+Exec=macnestly
+Icon=computer
+Terminal=false
+Categories=System;Emulator;
+StartupNotify=true
